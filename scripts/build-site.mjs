@@ -12,8 +12,8 @@ const out = args.out ?? '_site';
 const base = (args.base ?? 'https://sparkbuild2026.github.io/sparkbuild-gallery/').replace(/\/?$/, '/');
 const repository = args.repository ?? 'https://github.com/SparkBuild2026/sparkbuild-gallery';
 const branch = args.branch ?? 'main';
-// Keep in sync with GalleryCategory in the SparkBuild app and check-submission.mjs.
-const CATEGORIES = ['tools', 'life', 'learning', 'games', 'creative', 'finance', 'other'];
+// Keep in sync with GalleryCategory in the SparkBuild app and check-submission.mjs. `test` works are listed only in debug builds of the app.
+const CATEGORIES = ['tools', 'life', 'learning', 'games', 'creative', 'finance', 'other', 'test'];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'downloads'), { recursive: true });

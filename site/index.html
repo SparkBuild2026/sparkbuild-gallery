@@ -90,7 +90,7 @@
   search.addEventListener('input', render);
   fetch('index.json', { cache: 'no-cache' })
     .then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); })
-    .then((index) => { works = Array.isArray(index.works) ? index.works : []; render(); })
+    .then((index) => { works = Array.isArray(index.works) ? index.works.filter((work) => work.category !== 'test') : []; render(); })
     .catch(() => list.replaceChildren(element('p', { className: 'empty', textContent: t.failed })));
 </script>
 </body>

@@ -23,7 +23,7 @@ const BINARY_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'heic', 'heif', 'tiff',
 const HOST_FILES = new Set(['LICENSE.txt', 'pocket.info.json', 'pocket-runtime/bootstrap.js', 'sparkbuild/app.json']);
 const REQUIRED = ['index.html', 'pocket.json', 'pocket-runtime/bootstrap.js', 'LICENSE.txt', 'sparkbuild/app.json'];
 const SLUG = /^[A-Za-z0-9._-]{1,100}$/;
-const CATEGORIES = ['tools', 'life', 'learning', 'games', 'creative', 'finance', 'other'];
+const CATEGORIES = ['tools', 'life', 'learning', 'games', 'creative', 'finance', 'other', 'test'];
 const SOURCE_PATH = /^[A-Za-z0-9_./-]+$/;
 const SECRETS = [
   /sk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}/g,
