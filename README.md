@@ -47,4 +47,6 @@ site/                          gallery home page
 
 Open an issue with the work's folder and the reason, or email sparkbuild2026@outlook.com.
 
+Maintainers withdraw merged works with **Actions → Remove work** (input `login/slug`), or locally with `node scripts/remove-work.mjs --works=login/slug` and a push.
+
 The tooling in this repository is MIT-licensed (see `LICENSE`). Each work is licensed by its author under the `LICENSE.txt` in its folder.
