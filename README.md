@@ -35,7 +35,7 @@ apps/<login>/<name>/
   index.html, pocket.json, …   the work (browser-ready)
   pocket-runtime/bootstrap.js  SparkBuild browser runtime
   pocket.info.json             description and notes for the app
-  sparkbuild/app.json          gallery metadata
+  sparkbuild/app.json          gallery metadata (category: tools, life, learning, games, creative, finance, other)
   LICENSE.txt                  MIT, by the author
 scripts/                       checks and site build (Node, no dependencies)
 site/                          gallery home page
@@ -45,8 +45,6 @@ site/                          gallery home page
 
 ## Report a problem · 举报
 
-Open an issue with the work's folder and the reason, or email sparkbuild2026@outlook.com.
-
-Maintainers withdraw merged works with **Actions → Remove work** (input `login/slug`), or locally with `node scripts/remove-work.mjs --works=login/slug` and a push.
+Open an issue with the work's folder and the reason, use "Report" on the work in the SparkBuild app, or email sparkbuild2026@outlook.com. Reported works are reviewed within 24 hours and removed if they break these rules; repeat offenders are blocked from submitting.
 
 The tooling in this repository is MIT-licensed (see `LICENSE`). Each work is licensed by its author under the `LICENSE.txt` in its folder.

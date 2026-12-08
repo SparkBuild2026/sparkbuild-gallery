@@ -23,6 +23,7 @@ const BINARY_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'heic', 'heif', 'tiff',
 const HOST_FILES = new Set(['LICENSE.txt', 'pocket.info.json', 'pocket-runtime/bootstrap.js', 'sparkbuild/app.json']);
 const REQUIRED = ['index.html', 'pocket.json', 'pocket-runtime/bootstrap.js', 'LICENSE.txt', 'sparkbuild/app.json'];
 const SLUG = /^[A-Za-z0-9._-]{1,100}$/;
+const CATEGORIES = ['tools', 'life', 'learning', 'games', 'creative', 'finance', 'other'];
 const SOURCE_PATH = /^[A-Za-z0-9_./-]+$/;
 const SECRETS = [
   /sk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}/g,
@@ -151,6 +152,11 @@ function checkWork(key, dir) {
     if (String(metadata.author ?? '').toLowerCase() !== login) problem(`${code('sparkbuild/app.json')} names author ${code(metadata.author)}, but the folder belongs to ${code(login)}.`);
     if (metadata.slug !== slug) problem(`${code('sparkbuild/app.json')} names slug ${code(metadata.slug)}, but the folder is ${code(slug)}.`);
     if (!String(metadata.name ?? '').trim()) problem(`${code('sparkbuild/app.json')} needs a name.`);
+    if (metadata.category === undefined) {
+      warnings.push(`${code(key)}: no category; it will be listed under ${code('other')}.`);
+    } else if (!CATEGORIES.includes(metadata.category)) {
+      problem(`${code('sparkbuild/app.json')} category must be one of ${CATEGORIES.map(code).join(', ')}.`);
+    }
   }
 
   const license = texts.get('LICENSE.txt') ?? '';
@@ -173,7 +179,8 @@ function checkWork(key, dir) {
   const capabilities = Array.isArray(metadata?.nativeCapabilities) && metadata.nativeCapabilities.length
     ? ` · app only: ${metadata.nativeCapabilities.join(', ')}` : '';
   const name = metadata?.name ?? manifest?.app?.name ?? slug;
-  works.push(`- ${code(key)}: **${escapeMarkdown(name)}** v${escapeMarkdown(metadata?.version ?? '?')} by @${login}${capabilities} · ${files.length} files, ${size(total)}`);
+  const category = CATEGORIES.includes(metadata?.category) ? ` · ${metadata.category}` : '';
+  works.push(`- ${code(key)}: **${escapeMarkdown(name)}** v${escapeMarkdown(metadata?.version ?? '?')} by @${login}${category}${capabilities} · ${files.length} files, ${size(total)}`);
 }
 
 function walk(dir, prefix, files, problem) {

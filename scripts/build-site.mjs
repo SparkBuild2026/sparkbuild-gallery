@@ -12,6 +12,8 @@ const out = args.out ?? '_site';
 const base = (args.base ?? 'https://sparkbuild2026.github.io/sparkbuild-gallery/').replace(/\/?$/, '/');
 const repository = args.repository ?? 'https://github.com/SparkBuild2026/sparkbuild-gallery';
 const branch = args.branch ?? 'main';
+// Keep in sync with GalleryCategory in the SparkBuild app and check-submission.mjs.
+const CATEGORIES = ['tools', 'life', 'learning', 'games', 'creative', 'finance', 'other'];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'downloads'), { recursive: true });
@@ -43,6 +45,7 @@ for (const login of list('apps')) {
       author: String(metadata.author ?? login),
       slug,
       version: String(metadata.version ?? ''),
+      category: CATEGORIES.includes(metadata.category) ? metadata.category : 'other',
       icon: metadata.icon ?? null,
       license: metadata.license ?? null,
       nativeCapabilities: Array.isArray(metadata.nativeCapabilities) ? metadata.nativeCapabilities : [],
@@ -50,13 +53,14 @@ for (const login of list('apps')) {
       download: base + download,
       source: `${repository}/tree/${branch}/${folder}`,
       authorPage: own,
+      submittedAt: firstChange(folder),
       updatedAt: lastChange(folder),
     });
   }
 }
 works.sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '') || a.id.localeCompare(b.id));
 
-const index = { format: 'sparkbuild.gallery', formatVersion: 1, generatedAt: new Date().toISOString(), works };
+const index = { format: 'sparkbuild.gallery', formatVersion: 1, generatedAt: new Date().toISOString(), categories: CATEGORIES, works };
 writeFileSync(join(out, 'index.json'), JSON.stringify(index, null, 2) + '\n');
 console.log(`Built ${works.length} work${works.length === 1 ? '' : 's'} into ${out}`);
 
@@ -76,6 +80,16 @@ function zipForImport(folder, destination) {
 function lastChange(folder) {
   try {
     return execFileSync('git', ['log', '-1', '--format=%cI', '--', folder], { encoding: 'utf8' }).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+/** When the work was accepted: the earliest commit on the published branch that touched its folder. */
+function firstChange(folder) {
+  try {
+    const dates = execFileSync('git', ['log', '--format=%cI', '--reverse', '--', folder], { encoding: 'utf8' }).trim();
+    return dates.split('\n')[0] || null;
   } catch {
     return null;
   }
