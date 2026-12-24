@@ -1,0 +1,118 @@
+{
+  "app" : {
+    "description" : "一个简洁的每日待办清单：把今天最重要的三件事固定在最上方，完成后划掉，其他待办收在下方，并显示当天完成进度。",
+    "name" : "三件事"
+  },
+  "constraints" : [
+
+  ],
+  "format" : "pocket.info",
+  "formatVersion" : 1,
+  "icon" : {
+    "color" : "mint",
+    "symbol" : "list-checks"
+  },
+  "introduction" : {
+    "features" : [
+      "顶部固定「今天最重要的三件事」，不足三件时显示占位提示",
+      "随手添加待办，可用星标按钮把待办设为最重要",
+      "点击圆圈或文字即可完成划掉，可再次点击取消",
+      "支持删除待办、按星标移出重要区",
+      "顶部显示今日日期与完成进度",
+      "待办记录持久保存，重新打开仍在"
+    ],
+    "overview" : "一个简洁的每日待办清单：把今天最重要的三件事固定在最上方，完成后划掉，其他待办收在下方，并显示当天完成进度。"
+  },
+  "memory" : {
+    "changes" : [
+      {
+        "details" : [
+
+        ],
+        "files" : [
+          "app.js",
+          "assets/lucide/check.svg",
+          "assets/lucide/plus.svg",
+          "assets/lucide/star.svg",
+          "assets/lucide/trash-2.svg",
+          "data/schema.json",
+          "index.html",
+          "pocket.json",
+          "styles.css"
+        ],
+        "sourceRevision" : "e977ae7d198bdb70cfdd3f5ecf7b3161c58ff5052e499c10dc739fd36dd310c3",
+        "summary" : "首次发布：三件事待办清单，顶部固定今日最重要的三件事，完成后划掉，其余待办列在下方。"
+      }
+    ],
+    "files" : [
+      {
+        "path" : "app.js",
+        "role" : "Project source: app.js.",
+        "symbols" : [
+          "$",
+          "anonymous callback",
+          "buildRow",
+          "buildSlot",
+          "compareCreated",
+          "createTask",
+          "deleteTask",
+          "done",
+          "event:click",
+          "importantCount",
+          "importantTasks",
+          "init",
+          "loadTasks",
+          "lsRead",
+          "lsWrite",
+          "nextOrder",
+          "normalize",
+          "onSubmit",
+          "otherTasks",
+          "render",
+          "renderDate",
+          "renderOthers",
+          "renderProgress",
+          "renderTop3",
+          "savePatch",
+          "setImportantMode",
+          "tasks",
+          "toast",
+          "toastTimer",
+          "toggleDone",
+          "toggleImportant"
+        ]
+      },
+      {
+        "path" : "data/schema.json",
+        "role" : "Persistent data schema and configuration.",
+        "symbols" : [
+
+        ]
+      },
+      {
+        "path" : "index.html",
+        "role" : "Project source: index.html.",
+        "symbols" : [
+
+        ]
+      },
+      {
+        "path" : "pocket.json",
+        "role" : "Project metadata and runtime configuration.",
+        "symbols" : [
+
+        ]
+      },
+      {
+        "path" : "styles.css",
+        "role" : "Stylesheet: styles.",
+        "symbols" : [
+
+        ]
+      }
+    ],
+    "overview" : "",
+    "sourceRevision" : "e977ae7d198bdb70cfdd3f5ecf7b3161c58ff5052e499c10dc739fd36dd310c3"
+  },
+  "sourceRevision" : "cbdab2aa1dbf68e91ee56e4cee500b0053548babbed9c188d34c3b61895961df"
+}
