@@ -1,0 +1,1 @@
+{"app":{"description":"一个简洁的每日待办清单：把今天最重要的三件事固定在最上方，完成后划掉，其他待办收在下方，并显示当天完成进度。","name":"三件事"},"capabilities":{"optional":[],"required":[]},"data":{"schema":"data/schema.json","version":1},"format":"pocket.app","formatVersion":2,"runtime":{"allowsPageZoom":false,"entry":"index.html","sdkVersion":2}}

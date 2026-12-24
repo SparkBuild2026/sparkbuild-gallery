@@ -1,0 +1,29 @@
+{
+  "author" : "JQ-miao",
+  "category" : "tools",
+  "description" : "一个简洁的每日待办清单：把今天最重要的三件事固定在最上方，完成后划掉，其他待办收在下方，并显示当天完成进度。",
+  "format" : "sparkbuild.app",
+  "formatVersion" : 1,
+  "generator" : {
+    "name" : "SparkBuild",
+    "version" : "1.0.0"
+  },
+  "icon" : {
+    "color" : "mint",
+    "symbol" : "list-checks"
+  },
+  "license" : "MIT",
+  "name" : "三件事",
+  "nativeCapabilities" : [
+
+  ],
+  "releaseID" : "674F6036-9F2D-466E-ABD9-AE2216DA7F83",
+  "runtime" : {
+    "formatVersion" : 2,
+    "sdkVersion" : 2
+  },
+  "slug" : "san-jian-shi",
+  "sourceRevision" : "e977ae7d198bdb70cfdd3f5ecf7b3161c58ff5052e499c10dc739fd36dd310c3",
+  "url" : "https://jq-miao.github.io/san-jian-shi/",
+  "version" : "1.0.0"
+}

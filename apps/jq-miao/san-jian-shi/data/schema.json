@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "entities": {
+    "Task": {
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "done": { "type": "boolean", "default": false },
+        "important": { "type": "boolean", "default": false },
+        "order": { "type": "number", "default": 0 }
+      }
+    }
+  }
+}

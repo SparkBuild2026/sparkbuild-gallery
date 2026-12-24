@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- pocket:browser:start -->
+<meta charset="utf-8">
+<script src="pocket-runtime/bootstrap.js" charset="utf-8"></script>
+<!-- pocket:browser:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三件事</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-left">
+      <p class="date" id="dateLine">今天</p>
+      <h1>今天做什么</h1>
+    </div>
+    <span class="progress" id="progress">今天开始吧</span>
+  </header>
+
+  <main class="main">
+    <section class="card top3" aria-labelledby="top3Title">
+      <div class="card-head">
+        <span class="head-badge"><i class="ic ic-star"></i></span>
+        <h2 id="top3Title">今天最重要的三件事</h2>
+      </div>
+      <ul class="list" id="top3List"></ul>
+    </section>
+
+    <section class="others" aria-labelledby="otherTitle">
+      <h2 class="sec-title" id="otherTitle">其他待办 <span class="count" id="otherCount"></span></h2>
+      <ul class="list card" id="otherList"></ul>
+      <p class="empty" id="emptyOthers">暂时没有其他待办</p>
+    </section>
+  </main>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <button type="button" class="star-toggle" id="starToggle" aria-pressed="false" aria-label="标记为最重要的事"><i class="ic ic-star"></i></button>
+    <input id="input" type="text" placeholder="添加待办…" autocomplete="off" enterkeyhint="done" aria-label="待办内容">
+    <button type="submit" class="add-btn" aria-label="添加"><i class="ic ic-plus"></i></button>
+  </form>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
